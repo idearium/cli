@@ -2,6 +2,12 @@
 
 This file is a history of the changes made to @idearium/cli.
 
+## Unreleased
+
+### Added
+
+-   Filter Docker Compose logs by level with `c dc logs [service] --level error` ([#4](https://github.com/idearium/cli/issues/4)).
+
 ## v6.2.0 - 2026-10-27
 
 ### Added

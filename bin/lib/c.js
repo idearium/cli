@@ -325,16 +325,23 @@ const reportError = (err, program, exit = false) => {
 };
 
 /**
- * Spawn a child process that inherits stdio, propagating its exit code:
+ * Spawn a child process that inherits stdio by default, propagating its exit code:
  * a signal death becomes a non-zero exit instead of reporting success,
  * and a failure to spawn is reported (and fails) rather than crashing.
  * @param {Object} options
  * @param {Array} options.args The child arguments.
  * @param {String} options.command The command to run.
+ * @param {Object} [options.env] Environment for the child process.
+ * @param {String|Array} [options.stdio] Child stdio configuration.
  * @returns {Object} The child process.
  */
-const spawnWithExitCode = ({ args, command }) => {
-    const child = spawn(command, args, { stdio: 'inherit' });
+const spawnWithExitCode = ({
+    args,
+    command,
+    env: childEnv,
+    stdio = 'inherit',
+}) => {
+    const child = spawn(command, args, { env: childEnv, stdio });
 
     child.on('error', (e) => {
         reportError(
