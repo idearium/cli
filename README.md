@@ -43,6 +43,17 @@ The following is a summary of the top level commands.
 
 Be aware that `kubectl` uses a global configuration, but the `c kc` command supercedes those where possible and ensures kubectl runs in the context of the project you're within.
 
+### Filter Docker Compose logs
+
+Use `--level` to follow one log level for a service or for all services.
+
+```sh
+c dc logs app --level=error
+c dc logs --level warn
+```
+
+Matching is case insensitive and exact. For JSON logs, the CLI reads the top-level `level` or `severity` field. For plain text, it uses the first level marker on each line, such as `[ERROR]` or `level=warn`. Lines without a matching level are hidden. Omit `--level` to see the full output.
+
 ## Concepts
 
 The cli has two concepts to be aware of:
