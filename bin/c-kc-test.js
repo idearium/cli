@@ -73,13 +73,12 @@ const buildLocation = (build, dockerLocation) =>
             return resolve();
         }
 
-        exec(`c kc build ${dockerLocation}`, (err, stdout, stderr) => {
-            if ((err || stderr) && stderr) {
-                return reject(new Error(stderr));
-            }
-
-            if ((err || stderr) && err) {
-                return reject(err);
+        exec(`c kc build ${dockerLocation}`, (code, stdout, stderr) => {
+            // A successful build can still write warnings to stderr.
+            if (code !== 0) {
+                return reject(
+                    new Error(stderr || `Build exited with code ${code}`)
+                );
             }
 
             return resolve();
