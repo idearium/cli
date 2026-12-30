@@ -5,6 +5,7 @@ const program = require('commander-latest');
 const { exec } = require('shelljs');
 const {
     dockerToKubernetesLocation,
+    env,
     loadConfig,
     loadState,
     storeState,
@@ -72,10 +73,23 @@ const buildLocation = ({ config, loc, prefix, state }) =>
     const config = await loadConfig();
     const prefix = exec('c project prefix -n', { silent: true }).stdout;
     const state = await loadState();
+    const context = getPropertyPath(
+        config,
+        `kubernetes.environments.${state.env}.context`
+    );
     const locations =
         location === 'all'
             ? Object.keys(getPropertyPath(config, 'docker.locations'))
             : location.split(',');
+
+    if (context === 'minikube' && !env('DOCKER_HOST')) {
+        // eslint-disable-next-line no-console
+        console.error(
+            chalk.yellow(
+                'Warning: DOCKER_HOST is unset. Run "c mk docker-env" to build images in Minikube.'
+            )
+        );
+    }
 
     if (!program.opts().s || program.opts().c) {
         if (!program.opts().c && (location === 'all' || locations.length > 1)) {
